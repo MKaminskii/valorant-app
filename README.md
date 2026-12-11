@@ -37,6 +37,13 @@ Pela linha de comando, com o Android SDK configurado (`ANDROID_HOME` ou `sdk.dir
 ./gradlew testDebugUnitTest    # roda os testes da leitura do JSON
 ```
 
+### Pasta sem acentos
+
+Prefira clonar numa pasta cujo caminho não tenha acentos nem outros caracteres especiais, como `C:\Projetos\valorant-app`. No Windows, pastas como `Área de Trabalho` ou um usuário com acento no nome (`C:\Users\João`) causam problemas no Android Gradle Plugin:
+
+- **Compilar e executar o app** funciona em qualquer pasta: o `gradle.properties` já traz `android.overridePathCheck=true`, que desliga a verificação de caminho do plugin.
+- **Rodar os testes unitários** (`testDebugUnitTest`) falha com `ClassNotFoundException` num caminho com acentos. Nesse caso, clone o projeto numa pasta sem acentos.
+
 ### Sem internet
 
 A primeira abertura precisa de internet. Depois de carregar uma vez, o app salva a resposta da API e, se a conexão cair, mostra esses dados com o aviso "Sem conexão: mostrando os dados salvos no último acesso". Sem internet e sem dados salvos, a tela mostra o erro com o botão **Tentar novamente**.
