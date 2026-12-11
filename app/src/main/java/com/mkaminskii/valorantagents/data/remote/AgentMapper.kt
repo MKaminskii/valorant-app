@@ -12,7 +12,8 @@ import com.mkaminskii.valorantagents.model.AgentRole
 
 /**
  * Converte o JSON da API (DTOs) nos modelos do app. É aqui que os valores opcionais da API
- * são normalizados: textos em branco viram null e itens sem nome são descartados.
+ * são normalizados: textos em branco viram null, itens sem nome são descartados e as
+ * descrições perdem as marcações de estilo da API.
  */
 fun AgentsResponseDto.toAgents(): List<Agent> =
     data
@@ -26,7 +27,7 @@ fun AgentDto.toAgentOrNull(): Agent? {
     return Agent(
         id = uuid,
         name = name,
-        description = description.cleanOrNull().orEmpty(),
+        description = description.cleanTextOrNull().orEmpty(),
         role = role?.toRoleOrNull(),
         abilities = abilities.orEmpty()
             .mapNotNull { it.toAbilityOrNull() }
@@ -47,7 +48,7 @@ private fun RoleDto.toRoleOrNull(): AgentRole? {
     return AgentRole(
         id = uuid,
         name = name,
-        description = description.cleanOrNull(),
+        description = description.cleanTextOrNull(),
         iconUrl = displayIcon.cleanOrNull(),
     )
 }
@@ -59,7 +60,7 @@ private fun AbilityDto.toAbilityOrNull(): Ability? {
     return Ability(
         slot = slot,
         name = name,
-        description = description.cleanOrNull().orEmpty(),
+        description = description.cleanTextOrNull().orEmpty(),
         iconUrl = displayIcon.cleanOrNull(),
     )
 }
@@ -67,6 +68,16 @@ private fun AbilityDto.toAbilityOrNull(): Ability? {
 /** Junta espaços e quebras de linha repetidos; devolve null se não sobrar texto. */
 internal fun String?.cleanOrNull(): String? =
     this?.replace(Regex("\\s+"), " ")?.trim()?.takeIf { it.isNotEmpty() }
+
+/**
+ * Para descrições: além do que [cleanOrNull] faz, tira as marcações de estilo que a API põe
+ * no texto, como em "ATIVE uma <whitebold>Estrela</> que <debuffred>puxa</> os jogadores".
+ */
+internal fun String?.cleanTextOrNull(): String? =
+    this?.replace(apiMarkup, "").cleanOrNull()
+
+/** Uma tag de abertura (<whitebold>) ou de fechamento (</> ou </whitebold>). */
+private val apiMarkup = Regex("</?[a-zA-Z]*>")
 
 /** A API manda as cores como RRGGBBAA (ex.: "ff4655ff"); o app usa "#RRGGBB". */
 internal fun String.toHexColorOrNull(): String? =

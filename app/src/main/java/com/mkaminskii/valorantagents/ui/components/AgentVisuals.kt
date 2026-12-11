@@ -37,6 +37,25 @@ private fun parseHexColor(hex: String?): Color? {
 }
 
 /**
+ * Cor do texto sobre um fundo colorido: entre o texto claro e o escuro do tema, o que tiver
+ * mais contraste. As cores dos agentes na API são escuras e pedem texto claro; o vermelho do
+ * tema, usado quando falta a cor do agente, pede texto escuro.
+ */
+@Composable
+fun readableContentColor(background: Color): Color {
+    val light = MaterialTheme.colorScheme.onSurface
+    val dark = MaterialTheme.colorScheme.onPrimary
+    return if (contrastRatio(background, dark) > contrastRatio(background, light)) dark else light
+}
+
+/** Razão de contraste da WCAG: vai de 1 (mesma luminância) a 21 (preto sobre branco). */
+private fun contrastRatio(a: Color, b: Color): Float {
+    val la = a.luminance() + 0.05f
+    val lb = b.luminance() + 0.05f
+    return maxOf(la, lb) / minOf(la, lb)
+}
+
+/**
  * Ícone redondo do agente sobre a cor dele. Sem URL de ícone, ou se a imagem não carregar,
  * mostra a inicial do nome.
  */
@@ -60,7 +79,7 @@ fun AgentAvatar(
         if (iconUrl == null || imageFailed) {
             Text(
                 text = agent.initial,
-                color = if (background.luminance() > 0.4f) Color.Black else Color.White,
+                color = readableContentColor(background),
                 fontSize = (size.value * 0.4f).sp,
                 fontWeight = FontWeight.Black,
             )

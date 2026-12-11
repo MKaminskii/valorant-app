@@ -80,6 +80,38 @@ class AgentMapperTest {
     }
 
     @Test
+    fun `descricoes chegam sem as marcacoes de estilo da API`() {
+        val response = """
+            {
+              "status": 200,
+              "data": [
+                {
+                  "uuid": "4",
+                  "displayName": "Astra",
+                  "isPlayableCharacter": true,
+                  "description": "Agente <teal>ganense</teal>.",
+                  "abilities": [
+                    {
+                      "slot": "Grenade",
+                      "displayName": "Poço Gravitacional",
+                      "description": "ATIVE uma <whitebold>Estrela</> que <debuffred>puxa</> quem estiver a < 5 m."
+                    }
+                  ]
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val astra = json.decodeFromString<AgentsResponseDto>(response).toAgents().single()
+
+        assertEquals("Agente ganense.", astra.description)
+        assertEquals(
+            "ATIVE uma Estrela que puxa quem estiver a < 5 m.",
+            astra.abilities.single().description,
+        )
+    }
+
+    @Test
     fun `resposta salva em cache pode ser lida de volta`() {
         val original = json.decodeFromString<AgentsResponseDto>(sample)
         val restored = json.decodeFromString<AgentsResponseDto>(json.encodeToString(original))

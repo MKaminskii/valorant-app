@@ -46,6 +46,7 @@ import com.mkaminskii.valorantagents.ui.components.LoadingState
 import com.mkaminskii.valorantagents.ui.components.MessageState
 import com.mkaminskii.valorantagents.ui.components.accentColor
 import com.mkaminskii.valorantagents.ui.components.appContainer
+import com.mkaminskii.valorantagents.ui.components.readableContentColor
 
 /** Tela 3: detalhe de uma habilidade, com atalho para as outras habilidades do mesmo agente. */
 @Composable
@@ -113,7 +114,7 @@ private fun AbilityDetailContent(
             InfoBadge(
                 text = stringResource(R.string.ability_slot_key, ability.slot.key),
                 containerColor = accent,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
+                contentColor = readableContentColor(accent),
                 modifier = Modifier.padding(top = 16.dp),
             )
             Text(

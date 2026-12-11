@@ -46,6 +46,7 @@ import com.mkaminskii.valorantagents.ui.components.LoadingState
 import com.mkaminskii.valorantagents.ui.components.MessageState
 import com.mkaminskii.valorantagents.ui.components.accentColor
 import com.mkaminskii.valorantagents.ui.components.appContainer
+import com.mkaminskii.valorantagents.ui.components.readableContentColor
 
 /** Tela 2: detalhe do agente. Tocar numa habilidade abre a tela 3. */
 @Composable
@@ -98,10 +99,11 @@ private fun AgentDetailContent(
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             Text(text = agent.name, style = MaterialTheme.typography.headlineLarge)
 
+            val accent = agent.accentColor()
             InfoBadge(
                 text = agent.role?.name ?: stringResource(R.string.no_role),
-                containerColor = agent.accentColor(),
-                contentColor = MaterialTheme.colorScheme.onPrimary,
+                containerColor = accent,
+                contentColor = readableContentColor(accent),
                 modifier = Modifier.padding(top = 8.dp),
             )
 
