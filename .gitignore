@@ -15,5 +15,5 @@
 .cxx
 local.properties
 
-# Dados brutos da API usados so para gerar os mocks
-scripts/*.json
+# Credenciais locais nunca vão para o repositório (o app atual não usa nenhuma)
+secrets.properties

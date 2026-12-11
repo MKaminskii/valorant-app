@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Valorant Agentes</string>
 
+    <!-- Lista de agentes -->
     <string name="agents_title">Agentes</string>
     <string name="agents_subtitle">Conheça a função e as habilidades de cada agente</string>
     <string name="filter_all">Todos</string>
@@ -9,13 +10,39 @@
         <item quantity="one">%d habilidade</item>
         <item quantity="other">%d habilidades</item>
     </plurals>
+    <string name="empty_agents_title">Nenhum agente encontrado</string>
+    <string name="empty_agents_filtered">Nenhum agente tem a função %1$s.</string>
+    <string name="empty_agents_all">A API não devolveu nenhum agente jogável.</string>
+    <string name="show_all_agents">Ver todos os agentes</string>
 
+    <!-- Estados das operações assíncronas -->
+    <string name="loading_agents">Carregando agentes…</string>
+    <string name="error_title">Não foi possível carregar os agentes</string>
+    <string name="error_network">Verifique sua conexão com a internet e tente novamente.</string>
+    <string name="error_server">O servidor da Valorant API respondeu com erro (%1$d). Tente novamente em instantes.</string>
+    <string name="error_invalid_data">A Valorant API devolveu dados num formato inesperado.</string>
+    <string name="error_unknown">Ocorreu um erro inesperado. Tente novamente.</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="offline_banner">Sem conexão: mostrando os dados salvos no último acesso.</string>
+
+    <!-- Detalhe do agente -->
     <string name="back">Voltar</string>
     <string name="agent_not_found">Agente não encontrado</string>
+    <string name="agent_not_found_message">Este agente não está mais disponível na Valorant API.</string>
     <string name="real_name">Nome real: %1$s</string>
+    <string name="real_name_unknown">Nome real não revelado</string>
     <string name="biography">Biografia</string>
     <string name="role_title">Função: %1$s</string>
     <string name="abilities_section">Habilidades</string>
-
+    <string name="no_abilities">Este agente não tem habilidades cadastradas.</string>
     <string name="ability_slot_key">Tecla %1$s</string>
+
+    <!-- Detalhe da habilidade -->
+    <string name="ability_not_found">Habilidade não encontrada</string>
+    <string name="ability_not_found_message">Este agente não tem habilidade na tecla %1$s.</string>
+    <string name="ability_of_agent">Habilidade de %1$s</string>
+    <string name="ability_type_basic">Habilidade básica</string>
+    <string name="ability_type_signature">Habilidade de assinatura</string>
+    <string name="ability_type_ultimate">Ultimate</string>
+    <string name="other_abilities">Outras habilidades</string>
 </resources>
